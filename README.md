@@ -49,4 +49,9 @@ Abrir `docs/index.html` en el navegador (o activar GitHub Pages con la carpeta `
 
 ---
 
-ElectroNet — [www.developers-soft.com](https://www.developers-soft.com/)
+**Fabian Alaniz** · ElectroNet
+
+- Web: [www.electronet.dev](https://www.electronet.dev/) · [www.developers-soft.com](https://www.developers-soft.com/)
+- GitHub: [hfaalaniz](https://github.com/hfaalaniz)
+- Email: contacto@electronet.dev
+- Móvil / WhatsApp: +549-351-284-8802
