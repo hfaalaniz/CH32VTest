@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinout YD-CH32V307VCT6</title>
+<meta name="claude:search" content="Diagrama interactivo de distribución de pines de la placa de desarrollo YD-CH32V307VCT6 (RISC-V, CH32V307), con el conexionado de un display gráfico 128x64 ST7920 en modo serie. Se toca cada pin del dibujo SVG de la placa para ver sus funciones alternativas (ADC, UART, SPI, I2C, CAN, timers, USB, SDIO), su uso en la placa y un fragmento de código de inicialización. Incluye filtros por periférico y una tabla completa buscable. Similar a una hoja de pinout de Arduino o STM32 Blue Pill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico y preciso, como una hoja de datos de fabricante
+   IDEA: la serigrafía de la propia placa, ampliada y anotada
+   PICTURE: la placa dibujada en SVG, pines dorados clicables
+   COLOUR and TYPE: máscara negra, pads dorados, blanco serigrafía, cian de selección; Barlow Condensed + Barlow + JetBrains Mono para nombres de pin
+   LAYOUT: placa a la izquierda, ficha del pin a la derecha; filtros arriba, tabla completa abajo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a100f);--ink:light-dark(#0d1512,#e6ece9);--mut:light-dark(#56625d,#93a29b);--line:light-dark(#dde3e0,#1e2a27);--card:light-dark(#f2f5f3,#111a18);--gold:#c99a2e;--hi:#00a8d8;--pwr:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.nav{display:flex;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);background:#101513;color:#e8e8e1;border-bottom:3px solid var(--gold);overflow-x:auto;z-index:10}
+.nav b{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap;margin-right:auto;color:#fff}
+.nav a{flex:none;color:#e8e8e1;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:#1f2926;color:var(--gold)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+</style>
+<nav class="nav" aria-label="Secciones">
+  <b>YD-CH32V307VCT6</b>
+  <a href="#placa">Placa</a><a href="#pines">Pines</a><a href="#lcd">Display ST7920</a><a href="#notas">Notas</a><a href="#conexion">Conexionado</a><a href="#firmware">Firmware</a>
+</nav>
+
+<style>
+.top{padding-bottom:12px}.top h1{font-size:clamp(34px,5vw,52px)}
+.top p{margin:8px 0 0;color:var(--mut);max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Pinout de la placa YD-CH32V307VCT6</h1>
+  <p>Tocá cualquier pin, botón o LED del dibujo para ver qué es, dónde está y sus funciones alternativas. Orientación igual a la foto de referencia: USB-C y microSD arriba, Ethernet abajo a la derecha. Cada conector tiene dos filas: la que tiene serigrafía (etiquetas blancas, dentro de la placa) y su fila par (etiquetas <i>punteadas</i>, afuera). La fila par se deduce del patrón de la serigrafía y completa exactamente los 80 GPIO del chip, sin repetir ninguno.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--gold)"></i>GPIO</span>
+    <span><i class="sw" style="background:var(--pwr)"></i>3,3 V / VBAT</span>
+    <span><i class="sw" style="background:#4a524e;border:2px solid #8a948f"></i>GND</span>
+    <span><i class="sw" style="border:2px dashed var(--mut)"></i>Fila par (deducida)</span>
+    <span><i class="sw" style="background:#f2a33a"></i>5 V</span>
+    <span><i class="sw" style="background:var(--hi)"></i>Coincide con el filtro</span>
+  </div>
+</div></header>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.board svg{display:block;width:100%;min-width:560px;height:auto}
+.pin{cursor:pointer}.pin .pad{transition:r .15s}
+.pin:hover .pad,.pin.sel .pad{r:12}
+.pin.sel .ring{opacity:1}.ring{opacity:0;fill:none;stroke:var(--hi);stroke-width:3}
+.pin.match .pad{fill:var(--hi)!important}.dim{opacity:.28}
+.lbl{font:600 13px "JetBrains Mono",monospace}.lbl.out{fill:var(--ink)}.lbl.inf{font-style:italic;opacity:.75}
+.silk{fill:#e8e8e1;font:600 11px Barlow,sans-serif}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h2{font-size:44px}.where{color:var(--mut);margin:4px 0 12px}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);margin-bottom:12px}
+.badge.ok{border-color:#2f9e6a;color:#2f9e6a}.badge.inf{border-style:dashed}
+.fns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;padding:0;list-style:none}
+.fns li{font:500 13px "JetBrains Mono",monospace;padding:4px 9px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:0 0 14px}
+.note.warn{border-color:var(--pwr)}
+.code{position:relative}.code pre{background:#0d1512;color:#d9e4df;border-radius:10px;padding:14px;font:13px/1.5 "JetBrains Mono",monospace;margin:0}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:4px 12px;border-radius:8px;border:1px solid #2d3a36;background:#16211e;color:#d9e4df;font-size:13px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+</style>
+<main class="band" id="placa" style="padding-top:8px"><div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por periférico"></div>
+  <div class="main">
+    <div class="board scroll"><svg id="svg" viewBox="0 0 700 900" role="img" aria-label="Dibujo de la placa YD-CH32V307VCT6 con sus pines"></svg></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div></main>
+
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.tbar h2{font-size:34px}
+.tbar input{font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(320px,100%)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:2px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+td.p{font:700 14px "JetBrains Mono",monospace;white-space:nowrap}
+td.f{font:13px "JetBrains Mono",monospace;color:var(--mut)}
+</style>
+<section class="band" id="pines" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="tbar"><h2>Todos los pines</h2><input id="q" type="search" placeholder="Buscar: PA9, UART, ADC, LED…" aria-label="Buscar pin o función"></div>
+  <table class="stack"><thead><tr><th>Pin</th><th>Ubicación</th><th>Funciones</th><th>Nota</th><th>Certeza</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.notes h2{font-size:28px;margin-bottom:6px}.notes p,.notes li{color:var(--mut)}
+.notes ul{padding-left:18px;margin:0}
+</style>
+<style>
+.lcdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.lcdg h2,.cx h2{font-size:clamp(30px,4vw,40px);margin-bottom:8px}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 16px}
+.ptab td.n{font:700 14px "JetBrains Mono",monospace;text-align:right;width:3em}
+.ptab td.s{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+.tag{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.nc{color:var(--mut)}
+.tips{display:grid;gap:12px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tip b{display:block;margin-bottom:2px}
+@media(max-width:900px){.lcdg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lcd" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Display GLCD 128x64 ST7920</h2>
+  <p class="lead">Módulo azul 12864-21M V1.5, 20 pines, controlador ST7920. Se usa en <b>modo serie</b>: 3 señales + reset, con PSB a GND. DB0–DB7 quedan sin conectar.</p>
+  <div class="lcdg">
+    <table class="ptab stack"><thead><tr><th>Pin</th><th>Nombre</th><th>Conectar a</th><th>Función</th></tr></thead><tbody id="lcdtb"></tbody></table>
+    <div class="tips">
+      <div class="tip"><b>Contraste: RV1 ya viene en el módulo</b>El potenciómetro RV1 (atrás, a la izquierda) ajusta V0. Si con la luz encendida no ves nada, giralo despacio con el programa corriendo. V0 y VOUT quedan sin conectar.</div>
+      <div class="tip"><b>Puente JP2 (S / P)</b>Selecciona serie o paralelo. En la foto de tu módulo se ve abierto, así que manda el pin 15 PSB: conectalo a GND. Si estuviera puenteado hacia P, desoldalo antes de poner PSB a GND.</div>
+      <div class="tip"><b>Retroiluminación</b>BLA (19) a 5V y BLK (20) a GND. La resistencia limitadora suele venir en el módulo (zona R10/R11, junto a A y K). Si el consumo de la luz supera ~60 mA, agregá una de 10–22 Ω en serie.</div>
+      <div class="tip"><b>Alimentación y niveles</b>VCC a 5V. El ST7920 a 5V acepta casi siempre los 3,3 V del CH32V307; si aparece basura, subí <span class="mono">LCD_CLK_DLY</span> en <span class="mono">st7920.h</span> o usá un 74HCT245.</div>
+    </div>
+  </div>
+</div></section>
+<section class="band" id="notas" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap notes">
+  <div><h2>Qué está confirmado</h2><ul>
+    <li>LED1 en PA15 y LED2 en PB4 (manual del vendedor de la placa).</li>
+    <li>LEDs de Ethernet en PC0/PC1 (reporte de un usuario de la placa).</li>
+    <li>Conector SWD (junto a BOOT0, de izquierda a derecha): GND · SWCLK (PA14) · SWDIO (PA13) · 3V3, según la serigrafía de la cara de atrás.</li>
+    <li>Cara de atrás: pads del Ethernet (TXP, TXN, RXP, RXN, LinkLED, ACTLED), BOOT1 y USB-VIN; no hay etiquetas de los conectores laterales.</li>
+    <li>Etiquetas blancas: leídas en la serigrafía de la placa (24 filas por lado).</li>
+    <li>Fila par: con ella aparecen los 80 GPIO de PA0 a PE15 una sola vez, lo que confirma el patrón.</li>
+  </ul></div>
+  <div><h2>Qué hay que verificar</h2><ul>
+    <li>Qué fila física es la serigrafiada (interior o exterior): confirmalo con el multímetro midiendo continuidad a un pin conocido, por ejemplo PA15 (LED1).</li>
+    <li>La microSD probablemente usa SDIO (PC8–PC12, PD2): si la usás, no ocupes esos pines.</li>
+  </ul></div>
+  <div><h2>Funciones alternativas</h2><p>Según la hoja de datos del CH32V30x. Las marcadas <span class="mono">(remap)</span> necesitan <span class="mono">GPIO_PinRemapConfig()</span> y el reloj de AFIO habilitado. Por defecto, <span class="mono">printf</span> de <span class="mono">debug.h</span> sale por USART1 (PA9 TX, PA10 RX).</p></div>
+</div></section>
+
+<style>
+.wire{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s}
+.wbg{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.cxsvg.hl .wg{opacity:.15}.cxsvg.hl .wg.on{opacity:1}
+.cxfig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.cxfig svg{display:block;width:100%;min-width:760px;height:auto}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:16px;padding:0;list-style:none}
+.wl button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.wl button[aria-pressed=true]{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi) inset}
+.wl i{width:26px;height:6px;border-radius:3px;flex:none}
+.wl span{font:600 14px "JetBrains Mono",monospace}
+</style>
+<section class="band cx" id="conexion" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Conexionado: placa CH32V307 + display ST7920</h2>
+  <p class="lead">Todos los cables salen del conector derecho de la placa. Tocá un cable de la lista para resaltarlo en el dibujo. Los dos cables de 5V salen del mismo pin: usá una protoboard o un empalme.</p>
+  <div class="cxfig scroll"><svg id="cxsvg" class="cxsvg" viewBox="0 0 1200 880" role="img" aria-label="Placa CH32V307 conectada al display ST7920 con 9 cables de colores"></svg></div>
+  <ul class="wl" id="wl"></ul>
+</div></section>
+<style>
+.fw h2{font-size:clamp(30px,4vw,40px);margin-bottom:8px}
+.tree{font:13px/1.6 "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px;white-space:pre}
+.ftabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.ftabs button{flex:none;min-height:44px;padding:8px 14px;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--card);color:var(--ink);font:600 14px "JetBrains Mono",monospace}
+.ftabs button[aria-selected=true]{background:#0d1512;color:#fff;border-color:#0d1512}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:#0d1512;color:#9fb0a9;padding:10px 14px;border-radius:0 10px 0 0;font-size:14px}
+.fbar .act{display:flex;gap:8px}
+.fbar button{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #2d3a36;background:#16211e;color:#d9e4df;font-size:14px}
+.code2{margin:0;background:#0d1512;color:#d9e4df;border-radius:0 0 10px 10px;padding:16px;font:13px/1.55 "JetBrains Mono",monospace;max-height:70vh;overflow:auto;tab-size:4}
+.code2 .k{color:#7fc8ff}.code2 .c{color:#6f8a80;font-style:italic}.code2 .s{color:#f2c46d}.code2 .n{color:#f08aa8}.code2 .p{color:#c9a0ff}
+</style>
+<section class="band fw" id="firmware" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Firmware completo</h2>
+  <p class="lead">Los 7 archivos del proyecto de MounRiver Studio. Copialos a la carpeta <span class="mono">User/</span> (reemplazá el <span class="mono">main.c</span> del ejemplo), compilá y grabá con el WCH-Link.</p>
+<div class="tree">CH32V307VCT/
+└── User/
+    ├── main.c          ← programa principal
+    ├── leds.h / leds.c ← LED1 (PA15) y LED2 (PB4)
+    ├── secuencias.h / secuencias.c ← 11 efectos de LEDs
+    └── st7920.h / st7920.c         ← driver del GLCD 128x64</div>
+  <div class="ftabs" id="ftabs" role="tablist" aria-label="Archivos del firmware"></div>
+  <div class="fbar"><span id="fdesc"></span><span class="act"><button id="fcopy">Copiar</button><button id="fdl">Descargar</button></span></div>
+  <pre class="code2" id="fcode" role="tabpanel" tabindex="0"></pre>
+</div></section>
+
+
+
+<script>
+{
+const FN={
+A0:{f:["ADC_IN0","TIM2_CH1_ETR","TIM5_CH1","USART2_CTS","WKUP"]},
+A1:{f:["ADC_IN1","TIM2_CH2","TIM5_CH2","USART2_RTS"]},
+A2:{f:["ADC_IN2","TIM2_CH3","TIM5_CH3","USART2_TX"]},
+A3:{f:["ADC_IN3","TIM2_CH4","TIM5_CH4","USART2_RX"]},
+A4:{f:["ADC_IN4","DAC_OUT1","SPI1_NSS","USART2_CK"]},
+A5:{f:["ADC_IN5","DAC_OUT2","SPI1_SCK"]},
+A6:{f:["ADC_IN6","SPI1_MISO","TIM3_CH1","TIM1_BKIN (remap)"]},
+A7:{f:["ADC_IN7","SPI1_MOSI","TIM3_CH2","TIM1_CH1N (remap)"]},
+A8:{f:["TIM1_CH1","USART1_CK","MCO"]},
+A9:{f:["USART1_TX","TIM1_CH2"],n:"Salida de printf (debug.h) a 115200 baudios. Conectá aquí el RX de tu adaptador USB-serie."},
+A10:{f:["USART1_RX","TIM1_CH3"],n:"Entrada RX de USART1 (consola de debug)."},
+A11:{f:["USB FS D−","CAN1_RX","TIM1_CH4","USART1_CTS"],n:"Línea D− del USB full-speed: libre solo si no usás ese USB."},
+A12:{f:["USB FS D+","CAN1_TX","TIM1_ETR","USART1_RTS"],n:"Línea D+ del USB full-speed: libre solo si no usás ese USB."},
+A13:{f:["SWDIO"],n:"Datos de programación SWD. No lo reconfigures como GPIO o perdés la grabación.",w:1},
+A14:{f:["SWCLK"],n:"Reloj de programación SWD. No lo reconfigures como GPIO o perdés la grabación.",w:1},
+A15:{f:["LED1","SPI3_NSS","TIM2_CH1_ETR (remap)"],n:"LED1 de la placa está conectado aquí."},
+B0:{f:["ADC_IN8","TIM3_CH3","TIM8_CH2N (remap)"]},
+B1:{f:["ADC_IN9","TIM3_CH4","TIM8_CH3N (remap)"]},
+B2:{f:["BOOT1"],n:"BOOT1: evitá forzarlo durante el arranque."},
+B3:{f:["SPI3_SCK","TIM2_CH2 (remap)"]},
+B4:{f:["LED2","SPI3_MISO","TIM3_CH1 (remap)"],n:"LED2 de la placa está conectado aquí."},
+B5:{f:["SPI3_MOSI","I2C1_SMBA","TIM3_CH2 (remap)"]},
+B6:{f:["I2C1_SCL","TIM4_CH1","USART1_TX (remap)"]},
+B7:{f:["I2C1_SDA","TIM4_CH2","USART1_RX (remap)"]},
+B8:{f:["TIM4_CH3","I2C1_SCL (remap)","CAN1_RX (remap)"]},
+B9:{f:["TIM4_CH4","I2C1_SDA (remap)","CAN1_TX (remap)"]},
+B12:{f:["SPI2_NSS","I2C2_SMBA","CAN2_RX","TIM1_BKIN"]},
+B13:{f:["SPI2_SCK","CAN2_TX","TIM1_CH1N"]},
+C0:{f:["ADC_IN10"],n:"LED de Ethernet en esta placa."},
+C1:{f:["ADC_IN11"],n:"LED de Ethernet en esta placa."},
+C2:{f:["ADC_IN12"]},C3:{f:["ADC_IN13"]},C4:{f:["ADC_IN14"]},C5:{f:["ADC_IN15"]},
+C6:{f:["TIM8_CH1","TIM3_CH1 (remap)"]},
+C7:{f:["TIM8_CH2","TIM3_CH2 (remap)"]},
+C8:{f:["TIM8_CH3","SDIO_D0"],n:"Probable línea de la microSD."},
+C9:{f:["TIM8_CH4","SDIO_D1"],n:"Probable línea de la microSD."},
+C10:{f:["UART4_TX","SDIO_D2","USART3_TX (remap)"],n:"Probable línea de la microSD."},
+C11:{f:["UART4_RX","SDIO_D3","USART3_RX (remap)"],n:"Probable línea de la microSD."},
+C12:{f:["UART5_TX","SDIO_CK"],n:"Probable línea de la microSD."},
+C13:{f:["TAMPER","RTC_OUT"],n:"Capacidad de corriente baja (máx. ~3 mA). No lo uses para cargas."},
+C14:{f:["OSC32_IN"],n:"Cristal de 32,768 kHz del RTC, si la placa lo trae."},
+C15:{f:["OSC32_OUT"],n:"Cristal de 32,768 kHz del RTC, si la placa lo trae."},
+D0:{f:["CAN1_RX (remap)","FSMC_D2"]},D1:{f:["CAN1_TX (remap)","FSMC_D3"]},
+D2:{f:["UART5_RX","SDIO_CMD","TIM3_ETR"],n:"Probable línea CMD de la microSD."},
+D3:{f:["USART2_CTS (remap)","FSMC_CLK"]},D4:{f:["USART2_RTS (remap)","FSMC_NOE"]},
+D5:{f:["USART2_TX (remap)","FSMC_NWE"]},D6:{f:["USART2_RX (remap)","FSMC_NWAIT"]},
+D7:{f:["USART2_CK (remap)","FSMC_NE1"]},
+E0:{f:["TIM4_ETR","FSMC_NBL0"]},E1:{f:["FSMC_NBL1"]},
+E2:{f:["FSMC_A23","TRACECK"]},E3:{f:["FSMC_A19"]},E4:{f:["FSMC_A20"]},E5:{f:["FSMC_A21"]},E6:{f:["FSMC_A22"]},
+E7:{f:["TIM1_ETR (remap)","FSMC_D4"]},E8:{f:["TIM1_CH1N (remap)","FSMC_D5"]},
+E9:{f:["TIM1_CH1 (remap)","FSMC_D6"]},E10:{f:["TIM1_CH2N (remap)","FSMC_D7"]},
+E11:{f:["TIM1_CH2 (remap)","FSMC_D8"]},E12:{f:["TIM1_CH3N (remap)","FSMC_D9"]},
+E13:{f:["TIM1_CH3 (remap)","FSMC_D10"]},E14:{f:["TIM1_CH4 (remap)","FSMC_D11"]},
+E15:{f:["TIM1_BKIN (remap)","FSMC_D12"]},
+"3V3":{f:["Alimentación 3,3 V"],n:"Salida del regulador AMS1117. También sirve para alimentar la placa desde afuera con 3,3 V regulados."},
+GND:{f:["Masa"],n:"Referencia común. Unila siempre con el GND de lo que conectes."},
+VB:{f:["VBAT"],n:"Alimenta el dominio de respaldo (RTC y registros de backup). Conectalo a una pila de 3 V o a 3V3."},
+"5V":{f:["5 V (VBUS del USB)"],n:"Viene de los USB-C y entra al regulador AMS1117. Sirve para alimentar la placa con 5 V o sacar 5 V para un periférico (lo que dé tu fuente USB)."},
+"?":{f:["Sin identificar"],n:"La pareja de esta fila no tiene serigrafía legible. Medila con el multímetro (¿GND? ¿mismo potencial?) antes de usarla.",w:1},
+B10:{f:["I2C2_SCL","USART3_TX","TIM2_CH3 (remap)"]},
+B11:{f:["I2C2_SDA","USART3_RX","TIM2_CH4 (remap)"]},
+B14:{f:["SPI2_MISO","USART3_RTS","TIM1_CH2N"]},
+B15:{f:["SPI2_MOSI","TIM1_CH3N"]},
+D8:{f:["USART3_TX (remap)","FSMC_D13"]},D9:{f:["USART3_RX (remap)","FSMC_D14"]},
+D10:{f:["USART3_CK (remap)","FSMC_D15"]},D11:{f:["USART3_CTS (remap)","FSMC_A16"]},
+D12:{f:["TIM4_CH1 (remap)","USART3_RTS (remap)","FSMC_A17"]},D13:{f:["TIM4_CH2 (remap)","FSMC_A18"]},
+D14:{f:["TIM4_CH3 (remap)","FSMC_D0"]},D15:{f:["TIM4_CH4 (remap)","FSMC_D1"]}
+};
+// Filas de arriba a abajo (orientación foto de referencia): [fila con serigrafía, fila par]
+const L=[["GND","GND"],["GND","GND"],["E1","E0"],["E3","E2"],["E5","E4"],["C13","C12"],["C15","C14"],["C1","C0"],["C3","C2"],["A1","A0"],["A3","A2"],["A5","A4"],["A7","A6"],["C5","C4"],["B1","B0"],["E7","E6"],["E9","E8"],["E11","E10"],["E13","E12"],["E15","E14"],["B11","B10"],["3V3","3V3"],["3V3","3V3"],["3V3","3V3"]];
+const R=[["3V3","GND"],["VB","GND"],["B9","B8"],["B7","B6"],["B5","B4"],["B3","B2"],["D6","D7"],["D4","D5"],["D2","D3"],["D0","D1"],["C11","C10"],["A15","A14"],["A13","A12"],["A11","A10"],["A9","A8"],["C9","C8"],["C7","C6"],["D15","D14"],["D13","D12"],["D11","D10"],["D9","D8"],["B15","B14"],["B13","B12"],["5V","GND"]];
+const NR=24,Y=r=>96+r*31, X={Lo:160,Li:186,Ri:494,Ro:520};
+const isIO=n=>/^[A-E]\d+$/.test(n), full=n=>isIO(n)?"P"+n:n;
+const pins=[];
+[["L",L],["R",R]].forEach(([s,rows])=>rows.forEach((p,r)=>["i","o"].forEach((c,k)=>{
+  const n=p[k];const conf=n==="?"?"desconocido":(k===0||n==="GND"?"visible":"inferido");
+  pins.push({id:s+c+r,n,s,c,r,conf,x:X[s+c],y:Y(r)});
+})));
+const sw=(i,x,n,f,t,w)=>({id:"swd"+i,n,x,y:70,conf:"visible",where:"Conector SWD (junto a BOOT0) · pin "+i,info:f?{f,n:t,w}:null});
+const extra=[
+ sw(1,350,"GND",null),
+ sw(2,375,"SWCLK",["SWCLK → PA14"],"Reloj de programación. Va al SWCLK del WCH-Link.",1),
+ sw(3,400,"SWDIO",["SWDIO → PA13"],"Datos de programación. Va al SWDIO del WCH-Link. Si lo cruzás con SWCLK, el chip no responde (lo que te pasó).",1),
+ sw(4,425,"3V3",null),
+ {id:"led1",n:"A15",x:300,y:232,conf:"visible",where:"LED1 de la placa",kind:"led"},
+ {id:"led2",n:"B4",x:300,y:258,conf:"visible",where:"LED2 de la placa",kind:"led"},
+ {id:"boot",n:"BOOT0",x:306,y:70,conf:"visible",where:"Botón BOOT0",kind:"btn",info:{f:["BOOT0 (pin 94 del MCU)"],n:"Mantenelo presionado y pulsá RST para arrancar desde el bootloader del sistema (ISP por USB/serie). Suelto, BOOT0 = 0 y arranca tu programa."}},
+ {id:"usbb",n:"USB",x:306,y:136,conf:"visible",where:"Botón USB / usuario",kind:"btn",info:{f:["Botón de usuario"],n:"Botón de usuario. Medí con el multímetro a qué GPIO va antes de usarlo."}},
+ {id:"rst",n:"RST",x:266,y:196,conf:"visible",where:"Botón de reset",kind:"btn",info:{f:["NRST"],n:"Reinicia el MCU. Tu programa vuelve a empezar desde main()."}}
+];
+const all=[...pins,...extra];
+const infoOf=p=>p.info||FN[p.n]||FN["?"];
+const cats=[["todos","Todos",()=>true],["adc","ADC",f=>/ADC/.test(f)],["dac","DAC",f=>/DAC/.test(f)],["uart","UART",f=>/U(S)?ART/.test(f)],["spi","SPI",f=>/SPI/.test(f)],["i2c","I2C",f=>/I2C/.test(f)],["can","CAN",f=>/CAN/.test(f)],["tim","Timers / PWM",f=>/TIM\d/.test(f)],["usb","USB",f=>/USB/.test(f)],["sdio","SDIO",f=>/SDIO/.test(f)],["pwr","Alimentación",f=>/Alimentación|Masa|VBAT|5 V/.test(f)],["board","Uso en la placa",f=>/LED|SWD|SWCLK|BOOT|NRST/.test(f)]];
+let cat="todos",sel="Ri11";
+const S=document.getElementById("svg"),P=document.getElementById("panel");
+const fill=n=>n==="GND"?"#4a524e":(n==="3V3"||n==="VB")?"var(--pwr)":n==="5V"?"#f2a33a":n==="?"?"#2a302d":"var(--gold)";
+function where(p){if(p.where)return p.where;return (p.s==="L"?"Conector izquierdo":"Conector derecho")+" · fila "+(p.r+1)+" de 24 · "+(p.c==="i"?"pin con serigrafía":"pin par (sin serigrafía)")}
+function drawBoard(){
+ const b=[],T=(x,y,t,a="middle",st="")=>`<text x="${x}" y="${y}" text-anchor="${a}" class="silk" ${st}>${t}</text>`;
+ b.push(`<rect x="140" y="34" width="400" height="824" rx="16" fill="#101513" stroke="#2c3531" stroke-width="2"/>`);
+ b.push(`<rect x="146" y="80" width="54" height="738" rx="6" fill="#181e1c"/><rect x="480" y="80" width="54" height="738" rx="6" fill="#181e1c"/>`);
+ const usb=(x,y)=>`<rect x="${x}" y="${y}" width="58" height="36" rx="10" fill="#b7bdbb" stroke="#e1e5e3"/><rect x="${x+10}" y="${y+11}" width="38" height="14" rx="6" fill="#4b5250"/>`;
+ b.push(usb(232,40)+T(261,90,"USB-C"));
+ b.push(`<rect x="328" y="56" width="110" height="28" rx="3" fill="none" stroke="#e8e8e1" stroke-width="1.5"/>`+T(388,50,"SWD: GND · CLK · DIO · 3V3"));
+ b.push(`<rect x="322" y="104" width="110" height="84" rx="4" fill="#a7aeab" stroke="#dfe3e1"/><rect x="334" y="116" width="86" height="60" rx="3" fill="#8d9592"/>`+T(377,204,"microSD"));
+ b.push(`<rect x="330" y="226" width="96" height="116" rx="3" fill="#202524" stroke="#56605c"/><circle cx="342" cy="238" r="4" fill="#3a423f"/>`);
+ for(let i=0;i<14;i++){if(i<11)b.push(`<rect x="${336+i*8}" y="218" width="3" height="8" fill="#9aa3a0"/><rect x="${336+i*8}" y="342" width="3" height="8" fill="#9aa3a0"/>`);b.push(`<rect x="322" y="${232+i*8}" width="8" height="3" fill="#9aa3a0"/><rect x="426" y="${232+i*8}" width="8" height="3" fill="#9aa3a0"/>`)}
+ b.push(T(378,280,"CH32V307","middle",'style="font-size:13px"')+T(378,298,"VCT6"));
+ b.push(`<circle cx="262" cy="300" r="6" fill="#e5383b"/><circle cx="262" cy="300" r="13" fill="#e5383b" opacity=".25"/>`+T(262,324,"PWR"));
+ b.push(`<rect x="286" y="290" width="34" height="24" rx="4" fill="#cfd5d2" stroke="#e8e8e1"/>`+T(303,330,"cristal"));
+ b.push(`<rect x="252" y="620" width="56" height="40" rx="2" fill="#2b302e"/><rect x="260" y="610" width="40" height="10" fill="#8d9592"/>`+T(280,676,"AMS1117"));
+ b.push(`<rect x="262" y="560" width="30" height="20" rx="2" fill="#d4a017"/><rect x="270" y="720" width="30" height="20" rx="2" fill="#d4a017"/>`);
+ b.push(`<rect x="322" y="620" width="110" height="224" rx="4" fill="#9aa3a0" stroke="#d7dcda"/><rect x="336" y="640" width="82" height="186" rx="3" fill="#7c8582"/>`+T(377,736,"Ethernet","middle",'style="font-size:13px"')+T(377,754,"RJ45"));
+ b.push(usb(232,812)+T(261,806,"USB-C"));
+ b.push(T(173,72,"IZQ")+T(507,72,"DER"));
+ return b.join("");
+}
+function pinSvg(p){
+ const io=infoOf(p),inf=p.conf!=="visible",dash=inf?` stroke-dasharray="3 2"`:"";
+ let shape;
+ if(p.kind==="led")shape=`<rect class="pad" x="${p.x-8}" y="${p.y-5}" width="16" height="10" rx="2" fill="#f2f2ea"/><circle class="ring" cx="${p.x}" cy="${p.y}" r="15"/>`;
+ else if(p.kind==="btn")shape=`<rect x="${p.x-14}" y="${p.y-14}" width="28" height="28" rx="3" fill="#c3c9c6"/><circle class="pad" cx="${p.x}" cy="${p.y}" r="8" fill="#2b302e"/><circle class="ring" cx="${p.x}" cy="${p.y}" r="19"/>`;
+ else shape=`<circle class="pad" cx="${p.x}" cy="${p.y}" r="10" fill="${fill(p.n)}" stroke="${inf?"#9aa3a0":"#0a0d0c"}" stroke-width="2"${dash}/><circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#0a0d0c"/><circle class="ring" cx="${p.x}" cy="${p.y}" r="16"/>`;
+ let lbl="";
+ if(p.s){const t=p.n==="?"?"?":p.n.replace(/^([A-E])/,"P$1");
+  if(p.c==="i")lbl=`<text class="lbl" fill="#e8e8e1" x="${p.s==="L"?p.x+18:p.x-18}" y="${p.y+4}" text-anchor="${p.s==="L"?"start":"end"}">${t}</text>`;
+  else lbl=`<text class="lbl out inf" x="${p.s==="L"?p.x-20:p.x+20}" y="${p.y+4}" text-anchor="${p.s==="L"?"end":"start"}">${t}</text>`;}
+ else if(p.kind==="led")lbl=`<text class="silk" x="${p.x+14}" y="${p.y+4}">${p.id==="led1"?"LED1":"LED2"}</text>`;
+ else if(p.kind==="btn")lbl=`<text class="silk" x="${p.x}" y="${p.y+30}" text-anchor="middle">${p.n}</text>`;
+ return `<g class="pin" id="g-${p.id}" data-id="${p.id}" tabindex="0" role="button" aria-label="${full(p.n)} – ${where(p)}">${shape}${lbl}</g>`;
+}
+S.innerHTML=drawBoard()+all.map(pinSvg).join("");
+function catMatch(p){const c=cats.find(c=>c[0]===cat);return (infoOf(p).f||[]).some(c[2])}
+function code(n){
+ if(!isIO(n))return "";const port=n[0],num=n.slice(1);
+ return `RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIO${port}, ENABLE);
+GPIO_InitTypeDef g = {0};
+g.GPIO_Pin   = GPIO_Pin_${num};
+g.GPIO_Mode  = GPIO_Mode_Out_PP;   // salida push-pull
+g.GPIO_Speed = GPIO_Speed_50MHz;
+GPIO_Init(GPIO${port}, &g);
+
+GPIO_WriteBit(GPIO${port}, GPIO_Pin_${num}, Bit_SET);   // 1
+GPIO_WriteBit(GPIO${port}, GPIO_Pin_${num}, Bit_RESET); // 0`;
+}
+function show(id){
+ sel=id;const p=all.find(q=>q.id===id),io=infoOf(p);
+ document.querySelectorAll(".pin.sel").forEach(e=>e.classList.remove("sel"));
+ document.getElementById("g-"+id)?.classList.add("sel");
+ const badge=p.conf==="visible"?`<span class="badge ok">Leído en la serigrafía</span>`:p.conf==="inferido"?`<span class="badge inf">Fila par · deducida del patrón</span>`:`<span class="badge inf">Sin identificar</span>`;
+ const c=code(p.n);
+ P.innerHTML=`<h2 class="mono">${full(p.n)}</h2><div class="where">${where(p)}</div>${badge}
+ <div style="color:var(--mut);font-size:14px">Funciones</div><ul class="fns">${io.f.map(f=>`<li>${f}</li>`).join("")}</ul>
+ ${io.n?`<p class="note${io.w?" warn":""}">${io.n}</p>`:""}
+ ${c?`<div style="color:var(--mut);font-size:14px;margin-bottom:6px">Configurar como salida (librería WCH)</div><div class="code"><button class="copy" id="cp">Copiar</button><pre>${c}</pre></div>`:""}`;
+ const b=document.getElementById("cp");if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(c);b.textContent="Copiado"}catch(e){b.textContent="No se pudo copiar"}setTimeout(()=>b.textContent="Copiar",1500)};
+}
+function applyFilter(){
+ all.forEach(p=>{const g=document.getElementById("g-"+p.id),m=cat!=="todos"&&catMatch(p);g.classList.toggle("match",m&&!p.kind);g.classList.toggle("dim",cat!=="todos"&&!m)});
+ renderTable();
+}
+const CH=document.getElementById("chips");
+CH.innerHTML=cats.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join("");
+CH.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;CH.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));applyFilter()});
+S.addEventListener("click",e=>{const g=e.target.closest(".pin");if(g)show(g.dataset.id)});
+S.addEventListener("keydown",e=>{const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(g.dataset.id)}});
+const TB=document.getElementById("tb"),Q=document.getElementById("q");
+function renderTable(){
+ const q=Q.value.trim().toLowerCase();
+ const rows=pins.filter(p=>{const io=infoOf(p),txt=(full(p.n)+" "+io.f.join(" ")+" "+(io.n||"")).toLowerCase();return (!q||txt.includes(q))&&(cat==="todos"||catMatch(p))});
+ TB.innerHTML=rows.map(p=>{const io=infoOf(p);return `<tr data-id="${p.id}"><td class="p">${full(p.n)}</td><td>${where(p)}</td><td class="f">${io.f.join(" · ")}</td><td>${io.n||""}</td><td>${p.conf==="visible"?"serigrafía":p.conf==="inferido"?"deducido":"medir"}</td></tr>`}).join("")||`<tr><td colspan="5">Ningún pin coincide con la búsqueda.</td></tr>`;
+}
+TB.addEventListener("click",e=>{const r=e.target.closest("tr[data-id]");if(r){show(r.dataset.id);document.getElementById("svg").scrollIntoView({behavior:"smooth",block:"center"})}});
+Q.addEventListener("input",renderTable);
+renderTable();show(sel);
+
+/* ===== Display ST7920 ===== */
+const WC={gnd:"#5c6360",v5:"#e5383b",cs:"#f29b1d",sid:"#2e86de",clk:"#22a35a",rst:"#9b59b6"};
+const LCDP=[["GND","GND","Masa","gnd"],["VCC","5V","Alimentación 5 V","v5"],["V0","—","Contraste (RV1 en el módulo)",""],["RS","PB12","CS: selección de chip (serie)","cs"],["R/W","PB15","SID: datos serie","sid"],["E","PB13","SCLK: reloj serie","clk"],
+["DB0","—","Solo modo paralelo",""],["DB1","—","Solo modo paralelo",""],["DB2","—","Solo modo paralelo",""],["DB3","—","Solo modo paralelo",""],["DB4","—","Solo modo paralelo",""],["DB5","—","Solo modo paralelo",""],["DB6","—","Solo modo paralelo",""],["DB7","—","Solo modo paralelo",""],
+["PSB","GND","0 = modo serie, 1 = paralelo","gnd"],["NC","—","Sin conexión",""],["RST","PB14","Reset (activo en 0)","rst"],["VOUT","—","Salida de tensión para contraste",""],["BLA","5V","Ánodo retroiluminación (+)","v5"],["BLK","GND","Cátodo retroiluminación (−)","gnd"]];
+document.getElementById("lcdtb").innerHTML=LCDP.map((p,i)=>`<tr class="${p[3]?"":"nc"}"><td class="n">${i+1}</td><td class="s">${p[0]}</td><td class="s">${p[3]?`<i class="tag" style="background:${WC[p[3]]}"></i>`:""}${p[1]}</td><td>${p[2]}</td></tr>`).join("");
+
+/* ===== Conexionado ===== */
+const CX=document.getElementById("cxsvg"),OX=-100;
+const pinXY=(s,c,r)=>({x:X[s+c]+OX,y:Y(r)});
+const LX=i=>724+i*22, LY=470;
+/* [nombre, color, lado/col/fila en placa, pin LCD (0-based), carril x, carril y] */
+const W=[
+ ["GND → PSB (15)","gnd",["R","o",1],14,480,586],
+ ["GND → BLK (20)","gnd",["R","o",0],19,500,520],
+ ["5V → BLA (19)","v5",["R","i",23],18,520,542],
+ ["PB14 → RST (17)","rst",["R","o",21],16,540,564],
+ ["PB13 → E (6)","clk",["R","i",22],5,560,608],
+ ["PB15 → R/W (5)","sid",["R","i",21],4,580,630],
+ ["PB12 → RS (4)","cs",["R","o",22],3,600,652],
+ ["5V → VCC (2)","v5",["R","i",23],1,620,674],
+ ["GND → GND (1)","gnd",["R","o",23],0,640,696]];
+function wirePath(w){
+ const p=pinXY(...w[2]),tx=LX(w[3]);let d=`M${p.x} ${p.y}`;
+ if(w[2][1]==="i")d+=` V${p.y-15.5}`;
+ const y0=w[2][1]==="i"?p.y-15.5:p.y;
+ return d+` H${w[4]} V${w[5]} H${tx} V${LY+12}`;
+}
+function drawLCD(){
+ const o=[];
+ o.push(`<rect x="690" y="120" width="480" height="360" rx="10" fill="#169c46" stroke="#0e7a35" stroke-width="2"/>`);
+ [[706,136],[1154,136],[706,464],[1154,464]].forEach(([x,y])=>o.push(`<circle cx="${x}" cy="${y}" r="8" fill="#f4f1e8" stroke="#c9b37a" stroke-width="3"/>`));
+ o.push(`<rect x="728" y="150" width="404" height="236" rx="6" fill="#b9c0c4" stroke="#7d868b" stroke-width="2"/><rect x="748" y="166" width="364" height="204" rx="4" fill="#1d34c9"/>`);
+ o.push(`<text x="930" y="230" text-anchor="middle" fill="#e9f0ff" style="font:700 30px 'JetBrains Mono',monospace">CH32V307</text><text x="930" y="270" text-anchor="middle" fill="#e9f0ff" style="font:500 20px 'JetBrains Mono',monospace">GLCD ST7920</text><text x="930" y="306" text-anchor="middle" fill="#9fb2ff" style="font:500 16px 'JetBrains Mono',monospace">128 x 64</text>`);
+ o.push(`<text x="1158" y="410" text-anchor="end" fill="#e8f5ec" style="font:600 13px Barlow,sans-serif">12864-21M V1.5</text>`);
+ LCDP.forEach((p,i)=>{const x=LX(i),used=!!p[3];
+  o.push(`<rect x="${x-7}" y="${LY-6}" width="14" height="14" rx="2" fill="#d9b25a" stroke="#8a6d27"/><circle cx="${x}" cy="${LY+1}" r="3" fill="#2a2a2a"/>`);
+  o.push(`<text transform="translate(${x+4} ${LY-12}) rotate(-90)" fill="${used?"#ffffff":"#a7d8b8"}" style="font:${used?700:500} 11px 'JetBrains Mono',monospace">${i+1} ${p[0]}</text>`);});
+ return o.join("");
+}
+function drawCX(){
+ const board=`<g transform="translate(${OX} 0)">`+drawBoard()+[...pins,...extra].map(p=>pinSvg(p).replace(/ id="g-/,' id="c-').replace(/ tabindex="0" role="button"/,"")).join("")+`</g>`;
+ const wires=W.map((w,k)=>{const d=wirePath(w),p=pinXY(...w[2]);return `<g class="wg" id="w${k}"><path class="wbg" d="${d}"/><path class="wire" d="${d}" stroke="${WC[w[1]]}"/><circle cx="${p.x}" cy="${p.y}" r="7" fill="${WC[w[1]]}" stroke="#fff" stroke-width="2"/><circle cx="${LX(w[3])}" cy="${LY+12}" r="4" fill="${WC[w[1]]}"/></g>`}).join("");
+ const seen=new Set(),chips=W.filter(w=>{const k=w[2].join();if(seen.has(k))return false;seen.add(k);return w[2][1]==="o"}).map(w=>{const p=pinXY(...w[2]),n=(R[w[2][2]][1]);const t=n.replace(/^([A-E])/,"P$1");return `<g><rect x="${p.x+12}" y="${p.y-9}" width="${t.length*8+10}" height="18" rx="4" fill="var(--card)" stroke="${WC[w[1]]}"/><text x="${p.x+17}" y="${p.y+4}" style="font:700 12px 'JetBrains Mono',monospace;fill:var(--ink)">${t}</text></g>`}).join("");
+ CX.innerHTML=board+drawLCD()+wires+chips;
+}
+drawCX();
+const WL=document.getElementById("wl");
+WL.innerHTML=W.map((w,k)=>`<li><button data-k="${k}" aria-pressed="false"><i style="background:${WC[w[1]]}"></i><span>${w[0]}</span></button></li>`).join("");
+WL.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";
+ WL.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));CX.querySelectorAll(".wg").forEach(g=>g.classList.remove("on"));
+ CX.classList.toggle("hl",on);if(on){b.setAttribute("aria-pressed","true");document.getElementById("w"+b.dataset.k).classList.add("on")}});
+
+/* ===== Firmware ===== */
+const FW=[{"n": "main.c", "c": "/********************************************************************\n * main.c - Demo GLCD ST7920 128x64 + secuencias de LEDs\n * Placa YD-CH32V307VCT6\n ********************************************************************/\n#include \"debug.h\"\n#include \"leds.h\"\n#include \"secuencias.h\"\n#include \"st7920.h\"\n#include <stdio.h>\n\nstatic void demo_texto(void)\n{\n    ST7920_TextMode();\n    ST7920_TextClear();\n    ST7920_TextPrint(0, 0, \"  CH32V307VCT6  \");\n    ST7920_TextPrint(1, 0, \"  GLCD ST7920   \");\n    ST7920_TextPrint(2, 0, \"  128 x 64 px   \");\n    ST7920_TextPrint(3, 0, \"  ElectroNet    \");\n    Delay_Ms(2500);\n}\n\nstatic void demo_grafico(void)\n{\n    ST7920_GraphicMode();\n\n    /* Pantalla 1: figuras */\n    ST7920_Clear();\n    ST7920_Rect(0, 0, 128, 64, PX_ON);\n    ST7920_Print(6, 4, \"RISC-V 144MHz\", 1, PX_ON);\n    ST7920_Line(0, 14, 127, 14, PX_ON);\n    ST7920_Circle(24, 40, 18, PX_ON);\n    ST7920_FillCircle(24, 40, 8, PX_ON);\n    ST7920_Rect(50, 22, 30, 36, PX_ON);\n    ST7920_FillRect(54, 26, 22, 28, PX_XOR);\n    for (int16_t i = 0; i < 40; i += 4) ST7920_Line(88, 58, 88 + i, 20, PX_ON);\n    ST7920_Update();\n    Delay_Ms(2500);\n\n    /* Pantalla 2: texto escalado */\n    ST7920_Clear();\n    ST7920_Print(4, 4, \"ST7920\", 3, PX_ON);\n    ST7920_Print(4, 34, \"Hola Fabian!\", 1, PX_ON);\n    ST7920_Print(4, 48, \"Escala 1, 2 y 3\", 1, PX_ON);\n    ST7920_Update();\n    Delay_Ms(2500);\n\n    /* Pantalla 3: barra de progreso animada */\n    char txt[16];\n    for (uint8_t p = 0; p <= 100; p += 5) {\n        ST7920_Clear();\n        ST7920_Print(28, 10, \"Cargando\", 1, PX_ON);\n        ST7920_Rect(10, 28, 108, 14, PX_ON);\n        ST7920_FillRect(12, 30, (int16_t)(104 * p / 100), 10, PX_ON);\n        sprintf(txt, \"%3d %%\", p);\n        ST7920_Print(46, 48, txt, 1, PX_ON);\n        ST7920_Update();\n    }\n    Delay_Ms(1000);\n}\n\n/* Muestra en el LCD qué secuencia de LEDs se está ejecutando */\nstatic void pantalla_secuencia(uint8_t n)\n{\n    char txt[20];\n    ST7920_Clear();\n    ST7920_Rect(0, 0, 128, 64, PX_ON);\n    ST7920_FillRect(0, 0, 128, 14, PX_ON);\n    ST7920_Print(22, 4, \"SECUENCIA LED\", 1, PX_OFF);\n    sprintf(txt, \"%d/%d\", n + 1, SEQ_COUNT);\n    ST7920_Print(46, 20, txt, 2, PX_ON);\n    ST7920_Print(6, 44, SeqNombre[n], 1, PX_ON);\n    ST7920_Update();\n}\n\nint main(void)\n{\n    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);\n    SystemCoreClockUpdate();\n    Delay_Init();\n    USART_Printf_Init(115200);\n    printf(\"SystemClk: %d\\r\\n\", SystemCoreClock);\n\n    LED_Init();\n    ST7920_Init();\n\n    demo_texto();\n    demo_grafico();\n\n    while (1)\n    {\n        for (uint8_t n = 0; n < SEQ_COUNT; n++)\n        {\n            printf(\"Secuencia %d: %s\\r\\n\", n + 1, SeqNombre[n]);\n            pantalla_secuencia(n);\n            Seq_Run(n);\n            LED_AllOff();\n            Delay_Ms(800);\n        }\n    }\n}\n", "d": "Programa principal: demo del LCD y recorrido de las secuencias de LEDs.", "l": 101}, {"n": "leds.h", "c": "/********************************************************************\n * leds.h - Control de LEDs de la placa CH32V307V-EVT\n *\n * Placa YD-CH32V307VCT6: LED1 -> PA15, LED2 -> PB4 (fijos en la placa).\n * Si no encienden/apagan como se espera, invertir LED_ACTIVE_LOW.\n ********************************************************************/\n#ifndef __LEDS_H\n#define __LEDS_H\n\n#include \"ch32v30x.h\"\n\n/* ---- Configuración: cambiar aquí si usás otros pines ---- */\n/* Placa YD-CH32V307VCT6 (VCC-GND): LEDs soldados en la placa */\n#define LED1_PORT       GPIOA\n#define LED1_PIN        GPIO_Pin_15\n#define LED1_RCC        RCC_APB2Periph_GPIOA\n\n#define LED2_PORT       GPIOB\n#define LED2_PIN        GPIO_Pin_4\n#define LED2_RCC        RCC_APB2Periph_GPIOB\n\n#define LED_ACTIVE_LOW  1   /* 1 = enciende con 0 (placa EVT), 0 = enciende con 1 */\n\ntypedef enum { LED1 = 0, LED2, LED_COUNT } Led_t;\n\nvoid LED_Init(void);\nvoid LED_On(Led_t led);\nvoid LED_Off(Led_t led);\nvoid LED_Toggle(Led_t led);\nvoid LED_AllOn(void);\nvoid LED_AllOff(void);\nvoid LED_Blink(Led_t led, uint8_t veces, uint16_t ms);\n\n#endif /* __LEDS_H */\n", "d": "Pines y API de los LEDs de la placa (LED1 = PA15, LED2 = PB4).", "l": 35}, {"n": "leds.c", "c": "/********************************************************************\n * leds.c - Control de LEDs de la placa CH32V307V-EVT\n ********************************************************************/\n#include \"leds.h\"\n#include \"debug.h\"   /* Delay_Ms() */\n\ntypedef struct {\n    GPIO_TypeDef *port;\n    uint16_t      pin;\n} LedDef_t;\n\nstatic const LedDef_t leds[LED_COUNT] = {\n    { LED1_PORT, LED1_PIN },\n    { LED2_PORT, LED2_PIN },\n};\n\nstatic void led_write(Led_t led, uint8_t on)\n{\n    if (led >= LED_COUNT) return;\n#if LED_ACTIVE_LOW\n    on = !on;\n#endif\n    GPIO_WriteBit(leds[led].port, leds[led].pin, on ? Bit_SET : Bit_RESET);\n}\n\nvoid LED_Init(void)\n{\n    GPIO_InitTypeDef gpio = {0};\n\n    RCC_APB2PeriphClockCmd(LED1_RCC | LED2_RCC, ENABLE);\n\n    gpio.GPIO_Mode  = GPIO_Mode_Out_PP;\n    gpio.GPIO_Speed = GPIO_Speed_50MHz;\n\n    for (int i = 0; i < LED_COUNT; i++) {\n        gpio.GPIO_Pin = leds[i].pin;\n        GPIO_Init(leds[i].port, &gpio);\n    }\n    LED_AllOff();\n}\n\nvoid LED_On(Led_t led)  { led_write(led, 1); }\nvoid LED_Off(Led_t led) { led_write(led, 0); }\n\nvoid LED_Toggle(Led_t led)\n{\n    if (led >= LED_COUNT) return;\n    leds[led].port->OUTDR ^= leds[led].pin;\n}\n\nvoid LED_AllOn(void)  { for (int i = 0; i < LED_COUNT; i++) LED_On((Led_t)i); }\nvoid LED_AllOff(void) { for (int i = 0; i < LED_COUNT; i++) LED_Off((Led_t)i); }\n\nvoid LED_Blink(Led_t led, uint8_t veces, uint16_t ms)\n{\n    while (veces--) {\n        LED_On(led);  Delay_Ms(ms);\n        LED_Off(led); Delay_Ms(ms);\n    }\n}\n", "d": "Inicialización y control de los LEDs.", "l": 61}, {"n": "secuencias.h", "c": "/********************************************************************\n * secuencias.h - 11 secuencias de encendido para LED1/LED2\n * Placa YD-CH32V307VCT6 (LED1 = PA15, LED2 = PB4). Requiere leds.c\n ********************************************************************/\n#ifndef __SECUENCIAS_H\n#define __SECUENCIAS_H\n\n#include <stdint.h>\n\n#define SEQ_COUNT 11\n\n/* Colores de los LEDs: si en tu placa están al revés, intercambialos */\n#define LED_AZUL  LED1\n#define LED_ROJO  LED2\n\nvoid Seq_Parpadeo(void);        /* 1  Ambos parpadean juntos           */\nvoid Seq_Alternado(void);       /* 2  Alternan LED1 / LED2             */\nvoid Seq_Latido(void);          /* 3  Doble pulso tipo corazón         */\nvoid Seq_SOS(void);             /* 4  SOS en código Morse              */\nvoid Seq_ContadorBinario(void); /* 5  Cuenta 0..3 en binario           */\nvoid Seq_Estroboscopio(void);   /* 6  Ráfagas rápidas alternadas       */\nvoid Seq_Respiracion(void);     /* 7  Fade in/out (PWM por software)   */\nvoid Seq_CruceFade(void);       /* 8  Uno sube mientras el otro baja   */\nvoid Seq_Aceleracion(void);     /* 9  Alternado que acelera y frena    */\nvoid Seq_Aleatorio(void);       /* 10 Encendidos pseudoaleatorios      */\nvoid Seq_Onda(void);            /* 11 Azul y rojo: 1s in+2s on+1s out  */\n\n/* Ejecuta la secuencia n (0..SEQ_COUNT-1) */\nvoid Seq_Run(uint8_t n);\nextern const char *const SeqNombre[SEQ_COUNT];\n\n#endif /* __SECUENCIAS_H */\n", "d": "Lista de las 11 secuencias y colores de LEDs.", "l": 33}, {"n": "secuencias.c", "c": "/********************************************************************\n * secuencias.c - 10 secuencias de encendido para LED1/LED2\n ********************************************************************/\n#include \"secuencias.h\"\n#include \"leds.h\"\n#include \"debug.h\"   /* Delay_Ms(), Delay_Us() */\n\n/* ---------- utilidades ---------- */\n\n/* Pone ambos LEDs según una máscara: bit0 = LED1, bit1 = LED2 */\nstatic void set_mask(uint8_t m)\n{\n    (m & 0x01) ? LED_On(LED1) : LED_Off(LED1);\n    (m & 0x02) ? LED_On(LED2) : LED_Off(LED2);\n}\n\n/* PWM por software: un período de 1 ms con brillo 0..100 para cada LED */\n#define PWM_PASOS 100\nstatic void pwm_ciclo(uint8_t b1, uint8_t b2)\n{\n    for (uint8_t i = 0; i < PWM_PASOS; i++) {\n        (i < b1) ? LED_On(LED1) : LED_Off(LED1);\n        (i < b2) ? LED_On(LED2) : LED_Off(LED2);\n        Delay_Us(10);\n    }\n}\n\n/* Mantiene un brillo durante 'ms' milisegundos */\nstatic void pwm_hold(uint8_t b1, uint8_t b2, uint16_t ms)\n{\n    while (ms--) pwm_ciclo(b1, b2);\n}\n\n/* Curva gamma aproximada (brillo percibido más lineal) */\nstatic uint8_t gam(uint8_t x)\n{\n    return (uint8_t)(((uint16_t)x * x) / 100);\n}\n\n/* Generador pseudoaleatorio (LCG) */\nstatic uint32_t semilla = 0x1234ABCD;\nstatic uint32_t rnd(void)\n{\n    semilla = semilla * 1664525UL + 1013904223UL;\n    return semilla >> 16;\n}\n\n/* ---------- 1. Parpadeo conjunto ---------- */\nvoid Seq_Parpadeo(void)\n{\n    for (int i = 0; i < 6; i++) {\n        LED_AllOn();  Delay_Ms(300);\n        LED_AllOff(); Delay_Ms(300);\n    }\n}\n\n/* ---------- 2. Alternado ---------- */\nvoid Seq_Alternado(void)\n{\n    for (int i = 0; i < 8; i++) {\n        set_mask(0x01); Delay_Ms(250);\n        set_mask(0x02); Delay_Ms(250);\n    }\n    LED_AllOff();\n}\n\n/* ---------- 3. Latido (doble pulso) ---------- */\nvoid Seq_Latido(void)\n{\n    for (int i = 0; i < 5; i++) {\n        LED_AllOn();  Delay_Ms(90);\n        LED_AllOff(); Delay_Ms(120);\n        LED_AllOn();  Delay_Ms(90);\n        LED_AllOff(); Delay_Ms(700);\n    }\n}\n\n/* ---------- 4. SOS en Morse ---------- */\n#define MORSE_U 150  /* unidad de tiempo en ms */\nstatic void morse(uint8_t largo)\n{\n    LED_AllOn();  Delay_Ms(largo ? 3 * MORSE_U : MORSE_U);\n    LED_AllOff(); Delay_Ms(MORSE_U);\n}\nvoid Seq_SOS(void)\n{\n    for (int r = 0; r < 2; r++) {\n        for (int i = 0; i < 3; i++) morse(0);   /* S ... */\n        Delay_Ms(2 * MORSE_U);\n        for (int i = 0; i < 3; i++) morse(1);   /* O --- */\n        Delay_Ms(2 * MORSE_U);\n        for (int i = 0; i < 3; i++) morse(0);   /* S ... */\n        Delay_Ms(6 * MORSE_U);\n    }\n}\n\n/* ---------- 5. Contador binario 0..3 ---------- */\nvoid Seq_ContadorBinario(void)\n{\n    for (int r = 0; r < 3; r++)\n        for (uint8_t n = 0; n < 4; n++) {\n            set_mask(n);\n            Delay_Ms(400);\n        }\n    LED_AllOff();\n}\n\n/* ---------- 6. Estroboscopio ---------- */\nvoid Seq_Estroboscopio(void)\n{\n    for (int r = 0; r < 4; r++) {\n        for (int i = 0; i < 4; i++) { set_mask(0x01); Delay_Ms(30); LED_AllOff(); Delay_Ms(50); }\n        for (int i = 0; i < 4; i++) { set_mask(0x02); Delay_Ms(30); LED_AllOff(); Delay_Ms(50); }\n    }\n}\n\n/* ---------- 7. Respiración (fade in/out) ---------- */\nvoid Seq_Respiracion(void)\n{\n    for (int r = 0; r < 3; r++) {\n        for (uint8_t b = 0; b <= 100; b += 2)  pwm_hold(gam(b), gam(b), 12);\n        for (int8_t  b = 100; b >= 0; b -= 2)  pwm_hold(gam(b), gam(b), 12);\n        pwm_hold(0, 0, 200);\n    }\n    LED_AllOff();\n}\n\n/* ---------- 8. Cruce de fade ---------- */\nvoid Seq_CruceFade(void)\n{\n    for (int r = 0; r < 3; r++) {\n        for (uint8_t b = 0; b <= 100; b += 2)  pwm_hold(gam(b), gam(100 - b), 10);\n        for (int8_t  b = 100; b >= 0; b -= 2)  pwm_hold(gam(b), gam(100 - b), 10);\n    }\n    LED_AllOff();\n}\n\n/* ---------- 9. Aceleración / frenado ---------- */\nvoid Seq_Aceleracion(void)\n{\n    uint16_t t;\n    for (t = 400; t >= 40; t -= 40) { set_mask(0x01); Delay_Ms(t); set_mask(0x02); Delay_Ms(t); }\n    for (int i = 0; i < 10; i++)    { set_mask(0x01); Delay_Ms(40); set_mask(0x02); Delay_Ms(40); }\n    for (t = 40; t <= 400; t += 40) { set_mask(0x01); Delay_Ms(t); set_mask(0x02); Delay_Ms(t); }\n    LED_AllOff();\n}\n\n/* ---------- 10. Aleatorio ---------- */\nvoid Seq_Aleatorio(void)\n{\n    for (int i = 0; i < 30; i++) {\n        set_mask((uint8_t)(rnd() & 0x03));\n        Delay_Ms(60 + (rnd() % 240));\n    }\n    LED_AllOff();\n}\n\n/* ---------- 11. Onda: azul y luego rojo, 5 veces ----------\n * Por LED: fade in 1 s + encendido fijo 2 s + fade out 1 s = 4 s\n * Ciclo azul+rojo = 8 s, secuencia completa (x5) = 40 s          */\n#define ONDA_FADE_MS   1000   /* duración de cada fade          */\n#define ONDA_ON_MS     2000   /* tiempo a brillo máximo         */\n#define ONDA_PASOS     50     /* pasos de brillo por fade (2%)  */\n\nstatic void onda_led(Led_t led)\n{\n    const uint16_t ms_paso = ONDA_FADE_MS / ONDA_PASOS;   /* 20 ms */\n\n    for (uint8_t i = 1; i <= ONDA_PASOS; i++) {           /* fade in: 2..100 % */\n        uint8_t g = gam(i * 100 / ONDA_PASOS);\n        pwm_hold(led == LED1 ? g : 0, led == LED2 ? g : 0, ms_paso);\n    }\n\n    LED_On(led);                                          /* encendido fijo */\n    Delay_Ms(ONDA_ON_MS);\n\n    for (uint8_t i = ONDA_PASOS; i > 0; i--) {            /* fade out: 98..0 % */\n        uint8_t g = gam((i - 1) * 100 / ONDA_PASOS);\n        pwm_hold(led == LED1 ? g : 0, led == LED2 ? g : 0, ms_paso);\n    }\n    LED_Off(led);\n}\n\nvoid Seq_Onda(void)\n{\n    for (int i = 0; i < 5; i++) {\n        onda_led(LED_AZUL);\n        onda_led(LED_ROJO);\n    }\n    LED_AllOff();\n}\n\n/* ---------- tabla de secuencias ---------- */\ntypedef void (*SeqFn)(void);\nstatic const SeqFn tabla[SEQ_COUNT] = {\n    Seq_Parpadeo, Seq_Alternado, Seq_Latido, Seq_SOS, Seq_ContadorBinario,\n    Seq_Estroboscopio, Seq_Respiracion, Seq_CruceFade, Seq_Aceleracion, Seq_Aleatorio,\n    Seq_Onda\n};\n\nconst char *const SeqNombre[SEQ_COUNT] = {\n    \"Parpadeo\", \"Alternado\", \"Latido\", \"SOS\", \"Contador binario\",\n    \"Estroboscopio\", \"Respiracion\", \"Cruce fade\", \"Aceleracion\", \"Aleatorio\",\n    \"Onda azul/rojo\"\n};\n\nvoid Seq_Run(uint8_t n)\n{\n    if (n < SEQ_COUNT) tabla[n]();\n}\n", "d": "Las 11 secuencias, incluida la Onda azul/rojo con PWM por software.", "l": 211}, {"n": "st7920.h", "c": "/********************************************************************\n * st7920.h - Driver GLCD 128x64 ST7920 en modo serie (PSB = GND)\n * Placa YD-CH32V307VCT6 - librería estándar WCH\n *\n * Conexión (módulo de 20 pines):\n *   1 VSS  -> GND             11..14 DB4..DB7 -> sin conectar\n *   2 VDD  -> 5V              15 PSB  -> GND  (modo serie)\n *   3 V0   -> (pote contraste) 16 NC\n *   4 RS   -> PB12 (CS)       17 RST  -> PB14\n *   5 R/W  -> PB15 (SID)      18 VOUT -> (pote contraste)\n *   6 E    -> PB13 (SCLK)     19 BLA  -> 5V   (backlight +)\n *   7..10 DB0..DB3 -> NC      20 BLK  -> GND  (backlight -)\n ********************************************************************/\n#ifndef __ST7920_H\n#define __ST7920_H\n\n#include \"ch32v30x.h\"\n\n/* ---- Pines (cambiar aquí si usás otros) ---- */\n#define LCD_PORT        GPIOB\n#define LCD_RCC         RCC_APB2Periph_GPIOB\n#define LCD_CS          GPIO_Pin_12   /* RS  */\n#define LCD_SCLK        GPIO_Pin_13   /* E   */\n#define LCD_RST         GPIO_Pin_14   /* RST */\n#define LCD_SID         GPIO_Pin_15   /* R/W */\n\n/* Retardo de medio período de reloj (subir si la pantalla muestra basura) */\n#define LCD_CLK_DLY     20\n\n#define LCD_W           128\n#define LCD_H           64\n\ntypedef enum { PX_OFF = 0, PX_ON = 1, PX_XOR = 2 } PxMode_t;\n\n/* ---- Básico ---- */\nvoid ST7920_Init(void);\n\n/* ---- Modo texto (fuente interna 8x16: 4 filas x 16 caracteres) ---- */\nvoid ST7920_TextMode(void);\nvoid ST7920_TextClear(void);\nvoid ST7920_TextPrint(uint8_t fila, uint8_t col, const char *s);  /* fila 0..3, col 0..15 (par) */\n\n/* ---- Modo gráfico (búfer de 1 KB en RAM) ---- */\nvoid ST7920_GraphicMode(void);\nvoid ST7920_Clear(void);                         /* limpia el búfer          */\nvoid ST7920_Update(void);                        /* envía el búfer al LCD    */\nvoid ST7920_Pixel(int16_t x, int16_t y, PxMode_t m);\nvoid ST7920_Line(int16_t x0, int16_t y0, int16_t x1, int16_t y1, PxMode_t m);\nvoid ST7920_HLine(int16_t x, int16_t y, int16_t w, PxMode_t m);\nvoid ST7920_VLine(int16_t x, int16_t y, int16_t h, PxMode_t m);\nvoid ST7920_Rect(int16_t x, int16_t y, int16_t w, int16_t h, PxMode_t m);\nvoid ST7920_FillRect(int16_t x, int16_t y, int16_t w, int16_t h, PxMode_t m);\nvoid ST7920_Circle(int16_t xc, int16_t yc, int16_t r, PxMode_t m);\nvoid ST7920_FillCircle(int16_t xc, int16_t yc, int16_t r, PxMode_t m);\nvoid ST7920_Char(int16_t x, int16_t y, char c, uint8_t esc, PxMode_t m);       /* fuente 5x7, escala 1..4 */\nvoid ST7920_Print(int16_t x, int16_t y, const char *s, uint8_t esc, PxMode_t m);\nvoid ST7920_Bitmap(int16_t x, int16_t y, const uint8_t *bmp, uint8_t w, uint8_t h); /* 1 bpp, filas, MSB izq */\n\n#endif /* __ST7920_H */\n", "d": "Pines y API del display ST7920 en modo serie.", "l": 60}, {"n": "st7920.c", "c": "/********************************************************************\n * st7920.c - Driver GLCD 128x64 ST7920 en modo serie (bit-bang)\n ********************************************************************/\n#include \"st7920.h\"\n#include \"debug.h\"   /* Delay_Ms(), Delay_Us() */\n#include <stdlib.h>\n\n/* Búfer de pantalla: 64 filas x 16 bytes, bit7 = píxel de la izquierda */\nstatic uint8_t fb[LCD_H][LCD_W / 8];\n\n/* ------------------------------------------------------------------ */\n/* Nivel bajo                                                          */\n/* ------------------------------------------------------------------ */\n#define PIN_H(p)  (LCD_PORT->BSHR = (p))\n#define PIN_L(p)  (LCD_PORT->BCR  = (p))\n\nstatic inline void clk_dly(void)\n{\n    for (volatile uint16_t i = 0; i < LCD_CLK_DLY; i++) __asm__(\"nop\");\n}\n\nstatic void spi_byte(uint8_t b)\n{\n    for (uint8_t i = 0; i < 8; i++) {\n        (b & 0x80) ? PIN_H(LCD_SID) : PIN_L(LCD_SID);\n        clk_dly();\n        PIN_H(LCD_SCLK);\n        clk_dly();\n        PIN_L(LCD_SCLK);\n        b <<= 1;\n    }\n}\n\n/* rs = 0 comando, rs = 1 dato */\nstatic void lcd_write(uint8_t rs, uint8_t v)\n{\n    PIN_H(LCD_CS);\n    spi_byte(rs ? 0xFA : 0xF8);      /* sincronismo: 11111 RW RS 0 */\n    spi_byte(v & 0xF0);              /* nibble alto */\n    spi_byte((uint8_t)(v << 4));     /* nibble bajo */\n    PIN_L(LCD_CS);\n    Delay_Us(80);                    /* tiempo de ejecución típico 72 us */\n}\n\nstatic inline void cmd(uint8_t c)  { lcd_write(0, c); }\nstatic inline void dat(uint8_t d)  { lcd_write(1, d); }\n\n/* ------------------------------------------------------------------ */\n/* Inicialización                                                      */\n/* ------------------------------------------------------------------ */\nvoid ST7920_Init(void)\n{\n    GPIO_InitTypeDef g = {0};\n    RCC_APB2PeriphClockCmd(LCD_RCC, ENABLE);\n    g.GPIO_Pin   = LCD_CS | LCD_SCLK | LCD_RST | LCD_SID;\n    g.GPIO_Mode  = GPIO_Mode_Out_PP;\n    g.GPIO_Speed = GPIO_Speed_50MHz;\n    GPIO_Init(LCD_PORT, &g);\n\n    PIN_L(LCD_CS | LCD_SCLK | LCD_SID);\n\n    /* Reset por hardware */\n    PIN_H(LCD_RST); Delay_Ms(10);\n    PIN_L(LCD_RST); Delay_Ms(10);\n    PIN_H(LCD_RST); Delay_Ms(50);\n\n    cmd(0x30); Delay_Us(150);   /* modo básico, 8 bits */\n    cmd(0x30); Delay_Us(50);\n    cmd(0x0C);                  /* display ON, cursor OFF */\n    cmd(0x01); Delay_Ms(2);     /* borrar DDRAM */\n    cmd(0x06);                  /* entry mode: incrementa */\n\n    ST7920_GraphicMode();\n    ST7920_Clear();\n    ST7920_Update();\n    ST7920_TextMode();\n}\n\n/* ------------------------------------------------------------------ */\n/* Modo texto                                                          */\n/* ------------------------------------------------------------------ */\nvoid ST7920_TextMode(void)\n{\n    cmd(0x34);                  /* extendido, gráfico OFF */\n    cmd(0x30);                  /* vuelve a básico */\n    cmd(0x0C);\n}\n\nvoid ST7920_TextClear(void)\n{\n    cmd(0x30);\n    cmd(0x01);\n    Delay_Ms(2);\n}\n\nvoid ST7920_TextPrint(uint8_t fila, uint8_t col, const char *s)\n{\n    static const uint8_t base[4] = { 0x80, 0x90, 0x88, 0x98 };\n    cmd(0x30);\n    cmd(base[fila & 3] + (col >> 1));   /* cada dirección = 2 caracteres */\n    while (*s && col < 16) { dat((uint8_t)*s++); col++; }\n}\n\n/* ------------------------------------------------------------------ */\n/* Modo gráfico                                                        */\n/* ------------------------------------------------------------------ */\nvoid ST7920_GraphicMode(void)\n{\n    cmd(0x30);\n    cmd(0x01); Delay_Ms(2);     /* limpia el texto para que no se superponga */\n    cmd(0x34);                  /* extendido */\n    cmd(0x36);                  /* gráfico ON */\n}\n\nvoid ST7920_Clear(void)\n{\n    uint8_t *p = &fb[0][0];\n    for (uint16_t i = 0; i < sizeof(fb); i++) p[i] = 0;\n}\n\nvoid ST7920_Update(void)\n{\n    for (uint8_t y = 0; y < LCD_H; y++) {\n        if (y < 32) { cmd(0x80 | y);        cmd(0x80 | 0); }\n        else        { cmd(0x80 | (y - 32)); cmd(0x80 | 8); }\n        for (uint8_t x = 0; x < LCD_W / 8; x++) dat(fb[y][x]);\n    }\n}\n\nvoid ST7920_Pixel(int16_t x, int16_t y, PxMode_t m)\n{\n    if (x < 0 || x >= LCD_W || y < 0 || y >= LCD_H) return;\n    uint8_t mask = 0x80 >> (x & 7);\n    uint8_t *b = &fb[y][x >> 3];\n    if (m == PX_ON)       *b |= mask;\n    else if (m == PX_OFF) *b &= (uint8_t)~mask;\n    else                  *b ^= mask;\n}\n\nvoid ST7920_Line(int16_t x0, int16_t y0, int16_t x1, int16_t y1, PxMode_t m)\n{\n    int16_t dx = abs(x1 - x0), sx = x0 < x1 ? 1 : -1;\n    int16_t dy = -abs(y1 - y0), sy = y0 < y1 ? 1 : -1;\n    int16_t err = dx + dy;\n    for (;;) {\n        ST7920_Pixel(x0, y0, m);\n        if (x0 == x1 && y0 == y1) break;\n        int16_t e2 = 2 * err;\n        if (e2 >= dy) { err += dy; x0 += sx; }\n        if (e2 <= dx) { err += dx; y0 += sy; }\n    }\n}\n\nvoid ST7920_HLine(int16_t x, int16_t y, int16_t w, PxMode_t m) { while (w-- > 0) ST7920_Pixel(x++, y, m); }\nvoid ST7920_VLine(int16_t x, int16_t y, int16_t h, PxMode_t m) { while (h-- > 0) ST7920_Pixel(x, y++, m); }\n\nvoid ST7920_Rect(int16_t x, int16_t y, int16_t w, int16_t h, PxMode_t m)\n{\n    ST7920_HLine(x, y, w, m);\n    ST7920_HLine(x, y + h - 1, w, m);\n    ST7920_VLine(x, y + 1, h - 2, m);\n    ST7920_VLine(x + w - 1, y + 1, h - 2, m);\n}\n\nvoid ST7920_FillRect(int16_t x, int16_t y, int16_t w, int16_t h, PxMode_t m)\n{\n    for (int16_t j = 0; j < h; j++) ST7920_HLine(x, y + j, w, m);\n}\n\nvoid ST7920_Circle(int16_t xc, int16_t yc, int16_t r, PxMode_t m)\n{\n    int16_t x = 0, y = r, d = 1 - r;\n    while (x <= y) {\n        ST7920_Pixel(xc + x, yc + y, m); ST7920_Pixel(xc - x, yc + y, m);\n        ST7920_Pixel(xc + x, yc - y, m); ST7920_Pixel(xc - x, yc - y, m);\n        ST7920_Pixel(xc + y, yc + x, m); ST7920_Pixel(xc - y, yc + x, m);\n        ST7920_Pixel(xc + y, yc - x, m); ST7920_Pixel(xc - y, yc - x, m);\n        if (d < 0) d += 2 * x + 3;\n        else { d += 2 * (x - y) + 5; y--; }\n        x++;\n    }\n}\n\nvoid ST7920_FillCircle(int16_t xc, int16_t yc, int16_t r, PxMode_t m)\n{\n    for (int16_t dy = -r; dy <= r; dy++)\n        for (int16_t dx = -r; dx <= r; dx++)\n            if (dx * dx + dy * dy <= r * r) ST7920_Pixel(xc + dx, yc + dy, m);\n}\n\n/* ------------------------------------------------------------------ */\n/* Texto en modo gráfico: fuente 5x7 (ASCII 32..126), columnas, LSB arriba */\n/* ------------------------------------------------------------------ */\nstatic const uint8_t font5x7[][5] = {\n {0x00,0x00,0x00,0x00,0x00},{0x00,0x00,0x5F,0x00,0x00},{0x00,0x07,0x00,0x07,0x00},{0x14,0x7F,0x14,0x7F,0x14},\n {0x24,0x2A,0x7F,0x2A,0x12},{0x23,0x13,0x08,0x64,0x62},{0x36,0x49,0x55,0x22,0x50},{0x00,0x05,0x03,0x00,0x00},\n {0x00,0x1C,0x22,0x41,0x00},{0x00,0x41,0x22,0x1C,0x00},{0x08,0x2A,0x1C,0x2A,0x08},{0x08,0x08,0x3E,0x08,0x08},\n {0x00,0x50,0x30,0x00,0x00},{0x08,0x08,0x08,0x08,0x08},{0x00,0x60,0x60,0x00,0x00},{0x20,0x10,0x08,0x04,0x02},\n {0x3E,0x51,0x49,0x45,0x3E},{0x00,0x42,0x7F,0x40,0x00},{0x42,0x61,0x51,0x49,0x46},{0x21,0x41,0x45,0x4B,0x31},\n {0x18,0x14,0x12,0x7F,0x10},{0x27,0x45,0x45,0x45,0x39},{0x3C,0x4A,0x49,0x49,0x30},{0x01,0x71,0x09,0x05,0x03},\n {0x36,0x49,0x49,0x49,0x36},{0x06,0x49,0x49,0x29,0x1E},{0x00,0x36,0x36,0x00,0x00},{0x00,0x56,0x36,0x00,0x00},\n {0x08,0x14,0x22,0x41,0x00},{0x14,0x14,0x14,0x14,0x14},{0x00,0x41,0x22,0x14,0x08},{0x02,0x01,0x51,0x09,0x06},\n {0x32,0x49,0x79,0x41,0x3E},{0x7E,0x11,0x11,0x11,0x7E},{0x7F,0x49,0x49,0x49,0x36},{0x3E,0x41,0x41,0x41,0x22},\n {0x7F,0x41,0x41,0x22,0x1C},{0x7F,0x49,0x49,0x49,0x41},{0x7F,0x09,0x09,0x01,0x01},{0x3E,0x41,0x41,0x51,0x32},\n {0x7F,0x08,0x08,0x08,0x7F},{0x00,0x41,0x7F,0x41,0x00},{0x20,0x40,0x41,0x3F,0x01},{0x7F,0x08,0x14,0x22,0x41},\n {0x7F,0x40,0x40,0x40,0x40},{0x7F,0x02,0x04,0x02,0x7F},{0x7F,0x04,0x08,0x10,0x7F},{0x3E,0x41,0x41,0x41,0x3E},\n {0x7F,0x09,0x09,0x09,0x06},{0x3E,0x41,0x51,0x21,0x5E},{0x7F,0x09,0x19,0x29,0x46},{0x46,0x49,0x49,0x49,0x31},\n {0x01,0x01,0x7F,0x01,0x01},{0x3F,0x40,0x40,0x40,0x3F},{0x1F,0x20,0x40,0x20,0x1F},{0x7F,0x20,0x18,0x20,0x7F},\n {0x63,0x14,0x08,0x14,0x63},{0x03,0x04,0x78,0x04,0x03},{0x61,0x51,0x49,0x45,0x43},{0x00,0x7F,0x41,0x41,0x00},\n {0x02,0x04,0x08,0x10,0x20},{0x00,0x41,0x41,0x7F,0x00},{0x04,0x02,0x01,0x02,0x04},{0x40,0x40,0x40,0x40,0x40},\n {0x00,0x01,0x02,0x04,0x00},{0x20,0x54,0x54,0x54,0x78},{0x7F,0x48,0x44,0x44,0x38},{0x38,0x44,0x44,0x44,0x20},\n {0x38,0x44,0x44,0x48,0x7F},{0x38,0x54,0x54,0x54,0x18},{0x08,0x7E,0x09,0x01,0x02},{0x08,0x14,0x54,0x54,0x3C},\n {0x7F,0x08,0x04,0x04,0x78},{0x00,0x44,0x7D,0x40,0x00},{0x20,0x40,0x44,0x3D,0x00},{0x00,0x7F,0x10,0x28,0x44},\n {0x00,0x41,0x7F,0x40,0x00},{0x7C,0x04,0x18,0x04,0x78},{0x7C,0x08,0x04,0x04,0x78},{0x38,0x44,0x44,0x44,0x38},\n {0x7C,0x14,0x14,0x14,0x08},{0x08,0x14,0x14,0x18,0x7C},{0x7C,0x08,0x04,0x04,0x08},{0x48,0x54,0x54,0x54,0x20},\n {0x04,0x3F,0x44,0x40,0x20},{0x3C,0x40,0x40,0x20,0x7C},{0x1C,0x20,0x40,0x20,0x1C},{0x3C,0x40,0x30,0x40,0x3C},\n {0x44,0x28,0x10,0x28,0x44},{0x0C,0x50,0x50,0x50,0x3C},{0x44,0x64,0x54,0x4C,0x44},{0x00,0x08,0x36,0x41,0x00},\n {0x00,0x00,0x7F,0x00,0x00},{0x00,0x41,0x36,0x08,0x00},{0x08,0x04,0x08,0x10,0x08}\n};\n\nvoid ST7920_Char(int16_t x, int16_t y, char c, uint8_t esc, PxMode_t m)\n{\n    if (c < 32 || c > 126) c = '?';\n    if (esc == 0) esc = 1;\n    const uint8_t *g = font5x7[c - 32];\n    for (uint8_t col = 0; col < 5; col++)\n        for (uint8_t row = 0; row < 7; row++)\n            if (g[col] & (1 << row)) {\n                if (esc == 1) ST7920_Pixel(x + col, y + row, m);\n                else ST7920_FillRect(x + col * esc, y + row * esc, esc, esc, m);\n            }\n}\n\nvoid ST7920_Print(int16_t x, int16_t y, const char *s, uint8_t esc, PxMode_t m)\n{\n    if (esc == 0) esc = 1;\n    while (*s) { ST7920_Char(x, y, *s++, esc, m); x += 6 * esc; }\n}\n\nvoid ST7920_Bitmap(int16_t x, int16_t y, const uint8_t *bmp, uint8_t w, uint8_t h)\n{\n    uint8_t bpr = (uint8_t)((w + 7) / 8);\n    for (uint8_t j = 0; j < h; j++)\n        for (uint8_t i = 0; i < w; i++)\n            ST7920_Pixel(x + i, y + j, (bmp[j * bpr + (i >> 3)] & (0x80 >> (i & 7))) ? PX_ON : PX_OFF);\n}\n", "d": "Driver del ST7920: modo texto, modo gráfico, figuras y fuente 5x7.", "l": 247}];
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const KW=/\b(void|int|char|const|static|inline|volatile|return|if|else|for|while|typedef|enum|struct|uint8_t|uint16_t|uint32_t|int8_t|int16_t|extern|unsigned|break|sizeof|GPIO_TypeDef|GPIO_InitTypeDef|Led_t|PxMode_t|SeqFn)\b/;
+function hl(src){
+ const re=/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])')|(^[ \t]*#\w+)|\b(0x[0-9A-Fa-f]+|\d+)\b|\b([A-Za-z_]\w*)\b/gm;
+ let out="",last=0,m;
+ while((m=re.exec(src))){out+=esc(src.slice(last,m.index));const t=esc(m[0]);
+  out+=m[1]?`<span class="c">${t}</span>`:m[2]?`<span class="s">${t}</span>`:m[3]?`<span class="p">${t}</span>`:m[4]?`<span class="n">${t}</span>`:(KW.test(m[0])?`<span class="k">${t}</span>`:t);
+  last=re.lastIndex}
+ return out+esc(src.slice(last));
+}
+const FT=document.getElementById("ftabs"),FC=document.getElementById("fcode"),FD=document.getElementById("fdesc");let fcur=0;
+FT.innerHTML=FW.map((f,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${f.n}</button>`).join("");
+function showF(i){fcur=i;const f=FW[i];FC.innerHTML=hl(f.c);FC.scrollTop=0;FD.textContent=`${f.n} · ${f.l} líneas · ${f.d}`;
+ FT.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.i===i))}
+FT.addEventListener("click",e=>{const b=e.target.closest("button");if(b)showF(+b.dataset.i)});
+FT.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=(fcur+(e.key==="ArrowRight"?1:FW.length-1))%FW.length;showF(n);FT.children[n].focus()}});
+document.getElementById("fcopy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(FW[fcur].c);b.textContent="Copiado"}catch(_){b.textContent="No se pudo copiar"}setTimeout(()=>b.textContent="Copiar",1500)});
+document.getElementById("fdl").addEventListener("click",e=>{const b=e.currentTarget;try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([FW[fcur].c],{type:"text/plain"}));a.download=FW[fcur].n;document.body.appendChild(a);a.click();a.remove();b.textContent="Listo"}catch(_){b.textContent="Usá Copiar"}setTimeout(()=>b.textContent="Descargar",1500)});
+showF(0);
+/* En el visor de claude.ai las descargas están bloqueadas: se muestra solo abriendo el .html local */
+try{if(window.self!==window.top)document.getElementById("fdl").hidden=true}catch(_){document.getElementById("fdl").hidden=true}
+}
+</script>
+</body>
+</html>

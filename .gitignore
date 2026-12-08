@@ -1,0 +1,12 @@
+# MounRiver Studio / compilación
+obj/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+.settings/
