@@ -1,0 +1,787 @@
+﻿{
+  "name": "Demo CH32V307",
+  "version": 1,
+  "screens": [
+    {
+      "name": "Inicio",
+      "inverted": false,
+      "backScreen": "",
+      "elements": [
+        {
+          "type": "rect",
+          "typeCode": 3,
+          "kind": "Rectángulo",
+          "w": 128,
+          "h": 11,
+          "filled": true,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 11
+          },
+          "name": "barra_titulo",
+          "x": 0,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "CH32V307  GLCD",
+          "scale": 1,
+          "bounds": {
+            "x": 3,
+            "y": 2,
+            "w": 83,
+            "h": 7
+          },
+          "name": "titulo",
+          "x": 3,
+          "y": 2,
+          "mode": 0
+        },
+        {
+          "type": "menu",
+          "typeCode": 10,
+          "kind": "Menú",
+          "w": 128,
+          "visibleRows": 5,
+          "items": [
+            {
+              "text": "Sensores",
+              "target": "Sensores"
+            },
+            {
+              "text": "Grafico",
+              "target": "Grafico"
+            },
+            {
+              "text": "Medidor RPM",
+              "target": "Medidor"
+            },
+            {
+              "text": "Sistema",
+              "target": "Sistema"
+            },
+            {
+              "text": "Acerca de",
+              "target": "Acerca"
+            },
+            {
+              "text": "Alternar LED",
+              "target": ""
+            }
+          ],
+          "bounds": {
+            "x": 0,
+            "y": 14,
+            "w": 128,
+            "h": 45
+          },
+          "name": "menu_principal",
+          "x": 0,
+          "y": 14,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "name": "Sensores",
+      "inverted": false,
+      "backScreen": "Inicio",
+      "elements": [
+        {
+          "type": "rect",
+          "typeCode": 3,
+          "kind": "Rectángulo",
+          "w": 128,
+          "h": 11,
+          "filled": true,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 11
+          },
+          "name": "barra_titulo",
+          "x": 0,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "SENSORES",
+          "scale": 1,
+          "bounds": {
+            "x": 3,
+            "y": 2,
+            "w": 47,
+            "h": 7
+          },
+          "name": "titulo",
+          "x": 3,
+          "y": 2,
+          "mode": 0
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "Temp",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 15,
+            "w": 23,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 15,
+          "mode": 1
+        },
+        {
+          "type": "value",
+          "typeCode": 6,
+          "kind": "Valor",
+          "variable": "temp",
+          "digits": 5,
+          "decimals": 1,
+          "suffix": " C",
+          "scale": 1,
+          "bounds": {
+            "x": 62,
+            "y": 15,
+            "w": 41,
+            "h": 7
+          },
+          "name": "",
+          "x": 62,
+          "y": 15,
+          "mode": 1
+        },
+        {
+          "type": "bar",
+          "typeCode": 7,
+          "kind": "Barra",
+          "variable": "temp",
+          "min": 0,
+          "max": 1000,
+          "w": 124,
+          "h": 9,
+          "vertical": false,
+          "bounds": {
+            "x": 2,
+            "y": 25,
+            "w": 124,
+            "h": 9
+          },
+          "name": "",
+          "x": 2,
+          "y": 25,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "Humedad",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 39,
+            "w": 41,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 39,
+          "mode": 1
+        },
+        {
+          "type": "value",
+          "typeCode": 6,
+          "kind": "Valor",
+          "variable": "hum",
+          "digits": 3,
+          "decimals": 0,
+          "suffix": " %",
+          "scale": 1,
+          "bounds": {
+            "x": 74,
+            "y": 39,
+            "w": 29,
+            "h": 7
+          },
+          "name": "",
+          "x": 74,
+          "y": 39,
+          "mode": 1
+        },
+        {
+          "type": "bar",
+          "typeCode": 7,
+          "kind": "Barra",
+          "variable": "hum",
+          "min": 0,
+          "max": 100,
+          "w": 124,
+          "h": 9,
+          "vertical": false,
+          "bounds": {
+            "x": 2,
+            "y": 49,
+            "w": 124,
+            "h": 9
+          },
+          "name": "",
+          "x": 2,
+          "y": 49,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "name": "Grafico",
+      "inverted": false,
+      "backScreen": "Inicio",
+      "elements": [
+        {
+          "type": "rect",
+          "typeCode": 3,
+          "kind": "Rectángulo",
+          "w": 128,
+          "h": 11,
+          "filled": true,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 11
+          },
+          "name": "barra_titulo",
+          "x": 0,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "TEMPERATURA",
+          "scale": 1,
+          "bounds": {
+            "x": 3,
+            "y": 2,
+            "w": 65,
+            "h": 7
+          },
+          "name": "titulo",
+          "x": 3,
+          "y": 2,
+          "mode": 0
+        },
+        {
+          "type": "value",
+          "typeCode": 6,
+          "kind": "Valor",
+          "variable": "temp",
+          "digits": 5,
+          "decimals": 1,
+          "suffix": "",
+          "scale": 1,
+          "bounds": {
+            "x": 86,
+            "y": 2,
+            "w": 29,
+            "h": 7
+          },
+          "name": "",
+          "x": 86,
+          "y": 2,
+          "mode": 0
+        },
+        {
+          "type": "chart",
+          "typeCode": 9,
+          "kind": "Gráfico",
+          "variable": "temp",
+          "min": 0,
+          "max": 1000,
+          "w": 128,
+          "h": 52,
+          "bounds": {
+            "x": 0,
+            "y": 12,
+            "w": 128,
+            "h": 52
+          },
+          "name": "",
+          "x": 0,
+          "y": 12,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "name": "Medidor",
+      "inverted": false,
+      "backScreen": "Inicio",
+      "elements": [
+        {
+          "type": "rect",
+          "typeCode": 3,
+          "kind": "Rectángulo",
+          "w": 128,
+          "h": 11,
+          "filled": true,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 11
+          },
+          "name": "barra_titulo",
+          "x": 0,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "MOTOR",
+          "scale": 1,
+          "bounds": {
+            "x": 3,
+            "y": 2,
+            "w": 29,
+            "h": 7
+          },
+          "name": "titulo",
+          "x": 3,
+          "y": 2,
+          "mode": 0
+        },
+        {
+          "type": "gauge",
+          "typeCode": 8,
+          "kind": "Medidor",
+          "variable": "rpm",
+          "min": 0,
+          "max": 3000,
+          "r": 38,
+          "bounds": {
+            "x": 26,
+            "y": 14,
+            "w": 77,
+            "h": 41
+          },
+          "name": "",
+          "x": 64,
+          "y": 52,
+          "mode": 1
+        },
+        {
+          "type": "value",
+          "typeCode": 6,
+          "kind": "Valor",
+          "variable": "rpm",
+          "digits": 4,
+          "decimals": 0,
+          "suffix": " rpm",
+          "scale": 1,
+          "bounds": {
+            "x": 46,
+            "y": 56,
+            "w": 47,
+            "h": 7
+          },
+          "name": "",
+          "x": 46,
+          "y": 56,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "0",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 56,
+            "w": 5,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 56,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "3000",
+          "scale": 1,
+          "bounds": {
+            "x": 104,
+            "y": 56,
+            "w": 23,
+            "h": 7
+          },
+          "name": "",
+          "x": 104,
+          "y": 56,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "name": "Sistema",
+      "inverted": false,
+      "backScreen": "Inicio",
+      "elements": [
+        {
+          "type": "rect",
+          "typeCode": 3,
+          "kind": "Rectángulo",
+          "w": 128,
+          "h": 11,
+          "filled": true,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 11
+          },
+          "name": "barra_titulo",
+          "x": 0,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "SISTEMA",
+          "scale": 1,
+          "bounds": {
+            "x": 3,
+            "y": 2,
+            "w": 41,
+            "h": 7
+          },
+          "name": "titulo",
+          "x": 3,
+          "y": 2,
+          "mode": 0
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "Estado:",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 16,
+            "w": 41,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 16,
+          "mode": 1
+        },
+        {
+          "type": "string",
+          "typeCode": 11,
+          "kind": "Cadena",
+          "variable": "estado",
+          "maxLength": 12,
+          "scale": 1,
+          "bounds": {
+            "x": 50,
+            "y": 16,
+            "w": 71,
+            "h": 7
+          },
+          "name": "",
+          "x": 50,
+          "y": 16,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "Uptime:",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 28,
+            "w": 41,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 28,
+          "mode": 1
+        },
+        {
+          "type": "value",
+          "typeCode": 6,
+          "kind": "Valor",
+          "variable": "uptime",
+          "digits": 6,
+          "decimals": 0,
+          "suffix": " s",
+          "scale": 1,
+          "bounds": {
+            "x": 50,
+            "y": 28,
+            "w": 47,
+            "h": 7
+          },
+          "name": "",
+          "x": 50,
+          "y": 28,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "Flash:",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 40,
+            "w": 35,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 40,
+          "mode": 1
+        },
+        {
+          "type": "string",
+          "typeCode": 11,
+          "kind": "Cadena",
+          "variable": "flash",
+          "maxLength": 12,
+          "scale": 1,
+          "bounds": {
+            "x": 50,
+            "y": 40,
+            "w": 71,
+            "h": 7
+          },
+          "name": "",
+          "x": 50,
+          "y": 40,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "LED:",
+          "scale": 1,
+          "bounds": {
+            "x": 2,
+            "y": 52,
+            "w": 23,
+            "h": 7
+          },
+          "name": "",
+          "x": 2,
+          "y": 52,
+          "mode": 1
+        },
+        {
+          "type": "string",
+          "typeCode": 11,
+          "kind": "Cadena",
+          "variable": "led",
+          "maxLength": 6,
+          "scale": 1,
+          "bounds": {
+            "x": 50,
+            "y": 52,
+            "w": 35,
+            "h": 7
+          },
+          "name": "",
+          "x": 50,
+          "y": 52,
+          "mode": 1
+        },
+        {
+          "type": "circle",
+          "typeCode": 4,
+          "kind": "Círculo",
+          "r": 6,
+          "filled": false,
+          "bounds": {
+            "x": 112,
+            "y": 48,
+            "w": 13,
+            "h": 13
+          },
+          "name": "indicador",
+          "x": 118,
+          "y": 54,
+          "mode": 1
+        }
+      ]
+    },
+    {
+      "name": "Acerca",
+      "inverted": false,
+      "backScreen": "Inicio",
+      "elements": [
+        {
+          "type": "rect",
+          "typeCode": 3,
+          "kind": "Rectángulo",
+          "w": 128,
+          "h": 64,
+          "filled": false,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 64
+          },
+          "name": "",
+          "x": 0,
+          "y": 0,
+          "mode": 1
+        },
+        {
+          "type": "bitmap",
+          "typeCode": 5,
+          "kind": "Imagen",
+          "w": 16,
+          "h": 16,
+          "opaque": false,
+          "data": "JJAkkP/wgBC/36BQr1+pUKlfr1CgX7/QgBD/8CSQJJA=",
+          "bounds": {
+            "x": 6,
+            "y": 6,
+            "w": 16,
+            "h": 16
+          },
+          "name": "logo",
+          "x": 6,
+          "y": 6,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "GLCD",
+          "scale": 2,
+          "bounds": {
+            "x": 28,
+            "y": 7,
+            "w": 46,
+            "h": 14
+          },
+          "name": "",
+          "x": 28,
+          "y": 7,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "Designer v1",
+          "scale": 1,
+          "bounds": {
+            "x": 28,
+            "y": 24,
+            "w": 65,
+            "h": 7
+          },
+          "name": "",
+          "x": 28,
+          "y": 24,
+          "mode": 1
+        },
+        {
+          "type": "line",
+          "typeCode": 2,
+          "kind": "Línea",
+          "x2": 121,
+          "y2": 34,
+          "bounds": {
+            "x": 6,
+            "y": 34,
+            "w": 116,
+            "h": 1
+          },
+          "name": "",
+          "x": 6,
+          "y": 34,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "ElectroNet",
+          "scale": 1,
+          "bounds": {
+            "x": 6,
+            "y": 39,
+            "w": 59,
+            "h": 7
+          },
+          "name": "",
+          "x": 6,
+          "y": 39,
+          "mode": 1
+        },
+        {
+          "type": "text",
+          "typeCode": 1,
+          "kind": "Texto",
+          "text": "developers-soft.com",
+          "scale": 1,
+          "bounds": {
+            "x": 6,
+            "y": 50,
+            "w": 113,
+            "h": 7
+          },
+          "name": "",
+          "x": 6,
+          "y": 50,
+          "mode": 1
+        }
+      ]
+    }
+  ],
+  "simValues": {
+    "temp": 235,
+    "hum": 48,
+    "rpm": 1800,
+    "uptime": 125
+  },
+  "simStrings": {
+    "estado": "OK",
+    "flash": "W25Q32",
+    "led": "ON"
+  }
+}

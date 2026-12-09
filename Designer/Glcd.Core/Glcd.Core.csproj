@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Glcd.Core</RootNamespace>
+    <Authors>Fabian Alaniz</Authors>
+    <Company>ElectroNet</Company>
+    <Description>Modelo, renderizador, exportadores y protocolo serie para pantallas GLCD ST7920 128x64.</Description>
+  </PropertyGroup>
+
+</Project>

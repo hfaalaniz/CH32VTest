@@ -55,5 +55,7 @@ void ST7920_FillCircle(int16_t xc, int16_t yc, int16_t r, PxMode_t m);
 void ST7920_Char(int16_t x, int16_t y, char c, uint8_t esc, PxMode_t m);       /* fuente 5x7, escala 1..4 */
 void ST7920_Print(int16_t x, int16_t y, const char *s, uint8_t esc, PxMode_t m);
 void ST7920_Bitmap(int16_t x, int16_t y, const uint8_t *bmp, uint8_t w, uint8_t h); /* 1 bpp, filas, MSB izq */
+void ST7920_Invert(void);                        /* invierte todo el búfer   */
+uint8_t *ST7920_Buffer(void);                    /* búfer 64 x 16 bytes      */
 
 #endif /* __ST7920_H */

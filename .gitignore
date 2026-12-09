@@ -10,3 +10,8 @@ Release/
 *.map
 *.lst
 .settings/
+
+# .NET / Visual Studio
+bin/
+.vs/
+*.user

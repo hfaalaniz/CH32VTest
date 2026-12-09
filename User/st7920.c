@@ -127,6 +127,17 @@ void ST7920_Update(void)
     }
 }
 
+void ST7920_Invert(void)
+{
+    uint8_t *p = &fb[0][0];
+    for (uint16_t i = 0; i < sizeof(fb); i++) p[i] ^= 0xFF;
+}
+
+uint8_t *ST7920_Buffer(void)
+{
+    return &fb[0][0];
+}
+
 void ST7920_Pixel(int16_t x, int16_t y, PxMode_t m)
 {
     if (x < 0 || x >= LCD_W || y < 0 || y >= LCD_H) return;
